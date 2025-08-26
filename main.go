@@ -14,9 +14,14 @@ const (
 	SCL = 12 // 画面拡大倍率
 )
 
+
 func main() {
+	if len(os.Args) != 2 {
+		os.Exit(1)
+	}
+
 	g := NewGame()
-	rom, err := os.ReadFile("./roms/tetris.ch8")
+	rom, err := os.ReadFile(os.Args[1])
 	if err != nil {
 		log.Fatalf("Failed to read from: %v", err)
 	}
@@ -105,9 +110,9 @@ func (g *Game) Layout(outsideWidth, outsideHeight int) (screenWidth, screenHeigh
 
 func (g *Game) flushDisplay() {
 	i := 0
-	for y := 0; y < H; y++ {
+	for y := range(H) {
 		row := g.c.display[y]
-		for x := 0; x < W; x++ {
+		for x := range(W) {
 			var c [4]byte
 			if row[x] != 0 {
 				c = g.white
